@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { CASES } from "@/data/cases";
 import { EN_PUBLIC, hasEnglishRoute } from "@/i18n/config";
 import { localizedHref } from "@/i18n/locale";
-import { getPublishedEnglishArticles, hasEnglishArticle } from "@/lib/articles/english";
+import { EN_ARTICLES_INDEXABLE, getPublishedEnglishArticles, hasEnglishArticle } from "@/lib/articles/english";
 import { listPublishedArticles } from "@/lib/articles/repository";
 import { getPublishedArticles } from "@/lib/articles/published";
 import { SITE_URL } from "@/lib/site";
@@ -111,11 +111,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: article.updated ?? article.publishAt ?? now,
         changeFrequency: "monthly" as const,
         priority: 0.65,
-        ...(EN_PUBLIC && hasEnglishArticle(article.slug) ? { alternates: languageAlternates(path) } : {}),
+        ...(EN_PUBLIC && EN_ARTICLES_INDEXABLE && hasEnglishArticle(article.slug) ? { alternates: languageAlternates(path) } : {}),
       };
     });
 
-  const englishArticleEntries: MetadataRoute.Sitemap = EN_PUBLIC
+  const englishArticleEntries: MetadataRoute.Sitemap = EN_PUBLIC && EN_ARTICLES_INDEXABLE
     ? getPublishedEnglishArticles(now).map((article) => {
       const path = `/insights/${article.slug}`;
       return {
