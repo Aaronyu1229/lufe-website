@@ -2,6 +2,9 @@ import { EN_ARTICLES, type EnglishArticle } from "@/data/en/articles";
 import { articles, type Article } from "@/data/articles";
 import { getPublishedArticles, isPublished } from "@/lib/articles/published";
 
+// 2026-12-02 Aaron approved noindex for translated English articles; flip to true to restore.
+export const EN_ARTICLES_INDEXABLE = false;
+
 export function toEnglishArticle(zh: Article, en: EnglishArticle): Article {
   return {
     ...zh,

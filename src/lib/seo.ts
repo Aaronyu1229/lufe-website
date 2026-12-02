@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { EN_PUBLIC, hasEnglishRoute } from "@/i18n/config";
 import { localizedHref, type Locale } from "@/i18n/locale";
-import { hasEnglishArticle } from "@/lib/articles/english";
+import { EN_ARTICLES_INDEXABLE, hasEnglishArticle } from "@/lib/articles/english";
 
 import { SITE_NAME, SITE_URL } from "./site";
 
@@ -62,14 +62,18 @@ export function createArticleMetadata({
   canonical = toAbsoluteUrl(localizedHref(locale, path)),
 }: ArticleMetadataOptions): Metadata {
   const slug = path.startsWith("/insights/") ? path.slice("/insights/".length) : "";
-  const languages = EN_PUBLIC && slug && hasEnglishArticle(slug)
+  const languages = EN_PUBLIC && EN_ARTICLES_INDEXABLE && slug && hasEnglishArticle(slug)
     ? { languages: { "zh-Hant": path, en: localizedHref("en", path), "x-default": path } }
+    : {};
+  const noindex = locale === "en" && slug && !EN_ARTICLES_INDEXABLE
+    ? { robots: { index: false, follow: true } }
     : {};
 
   return {
     title,
     description,
     authors: [{ name: "Aaron Yu" }],
+    ...noindex,
     alternates: { canonical, ...languages },
     openGraph: {
       type: "article",

@@ -17,6 +17,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/lib/articles/english", () => ({
+  EN_ARTICLES_INDEXABLE: false,
   getEnglishArticle: (slug: string) => slug === englishArticle.slug ? englishArticle : undefined,
   getPublishedEnglishArticles: () => [englishArticle],
   hasEnglishArticle: (slug: string) => slug === englishArticle.slug,
@@ -32,16 +33,12 @@ describe("English insights routes", () => {
     await expect(generateStaticParams()).resolves.toEqual([{ slug: englishArticle.slug }]);
   });
 
-  it("uses English metadata and canonical paths for English articles", async () => {
+  it("uses noindex English metadata and canonical paths for English articles", async () => {
     await expect(generateMetadata({ params: Promise.resolve({ slug: englishArticle.slug }) })).resolves.toMatchObject({
       title: englishArticle.title,
+      robots: { index: false, follow: true },
       alternates: {
         canonical: `https://lufe.world/en/insights/${englishArticle.slug}`,
-        languages: {
-          "zh-Hant": `/insights/${englishArticle.slug}`,
-          en: `/en/insights/${englishArticle.slug}`,
-          "x-default": `/insights/${englishArticle.slug}`,
-        },
       },
     });
     await expect(generateMetadata({ params: Promise.resolve({ slug: "no-english-version" }) })).resolves.toEqual({ title: "Article not found" });
