@@ -64,14 +64,16 @@ describe("open-day hreflang", () => {
     }
   });
 
-  it("emits the same reciprocal set for a published English article", async () => {
+  it("omits article hreflang while translated English articles are noindex", async () => {
     const article = getPublishedEnglishArticles()[0]!;
     const params = { params: Promise.resolve({ slug: article.slug }) };
     const [zh, en] = await Promise.all([generateZhArticleMetadata(params), generateEnArticleMetadata(params)]);
     const path = `/insights/${article.slug}`;
 
-    expect(zh.alternates).toMatchObject({ canonical: `${SITE_URL}${path}`, languages: expectedLanguages(path) });
-    expect(en.alternates).toMatchObject({ canonical: `${SITE_URL}/en${path}`, languages: expectedLanguages(path) });
+    expect(zh.alternates).toEqual({ canonical: `${SITE_URL}${path}` });
+    expect(zh.robots).toBeUndefined();
+    expect(en.alternates).toEqual({ canonical: `${SITE_URL}/en${path}` });
+    expect(en.robots).toEqual({ index: false, follow: true });
   });
 
   it("does not emit hreflang for a Chinese article without English data", async () => {
@@ -86,7 +88,7 @@ describe("open-day hreflang", () => {
 });
 
 describe("open-day sitemap", () => {
-  it("includes every public English twin with reciprocal alternates and excludes scheduled articles", async () => {
+  it("excludes English article twins and their alternates while retaining public English pages", async () => {
     const entries = await sitemap();
     // Noindex result pages (answers-dependent) are deliberately left out of the sitemap.
     const staticRoutes = EN_ROUTES.filter((route) => !route.includes("[") && route !== "/assess/result");
@@ -109,10 +111,9 @@ describe("open-day sitemap", () => {
 
     for (const article of getPublishedEnglishArticles()) {
       const path = `/insights/${article.slug}`;
-      expect(entries).toContainEqual(expect.objectContaining({
-        url: `${SITE_URL}/en${path}`,
-        alternates: { languages: sitemapLanguages(path) },
-      }));
+      expect(entries).not.toContainEqual(expect.objectContaining({ url: `${SITE_URL}/en${path}` }));
+      expect(entries).toContainEqual(expect.objectContaining({ url: `${SITE_URL}${path}` }));
+      expect(entries.find((entry) => entry.url === `${SITE_URL}${path}`)?.alternates).toBeUndefined();
     }
 
     for (const article of articles.filter((candidate) => candidate.publishAt && new Date(candidate.publishAt) > new Date())) {
@@ -149,7 +150,7 @@ describe("open-day structured data", () => {
 });
 
 describe("open-day article data", () => {
-  it("has English data for every published English sitemap article", () => {
+  it("has English data for every published English article", () => {
     for (const article of getPublishedEnglishArticles()) {
       expect(EN_ARTICLES[article.slug]).toBeDefined();
     }
