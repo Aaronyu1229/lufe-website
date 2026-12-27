@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaron Yu | Jumping Freight · LUFÉ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#12161D;--pn:#1c222c;--ln:#2a313d;--gd:#F2B84B;--tx:#fff;--mu:#9aa3b2;--so:#c9cfdb}
+*{box-sizing:border-box}
+html{background:#0b0e13}
+body{margin:0 auto;max-width:520px;background:var(--bk);color:var(--tx);font-family:"Noto Sans","PingFang TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.k{font-size:12px;letter-spacing:.2em;color:var(--gd);font-weight:700}
+.hero{position:relative;height:440px;overflow:hidden}
+.hero img{position:absolute;width:118%;max-width:none;left:-9%;top:-50px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,29,0) 40%,rgba(18,22,29,.88) 80%,#12161D 100%)}
+.ov{position:absolute;left:24px;right:24px;bottom:4px;z-index:2}
+.ov h1{margin:2px 0 0;font-size:48px;font-weight:900;line-height:1.1}.ov span{font-size:20px;font-weight:700}
+.pad{padding:0 24px}
+.one{margin:16px 0 0;font-size:22px;font-weight:900;line-height:1.45}.one em{font-style:normal;color:var(--gd)}
+.nums{margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums div{background:var(--pn);border-radius:14px;padding:14px 4px;text-align:center}
+.nums b{display:block;font-size:34px;font-weight:900;color:var(--gd);line-height:1.05}.nums b i{font-style:normal;font-size:15px;margin-left:2px}
+.nums span{display:block;font-size:13px;color:var(--so);margin-top:4px}
+.ti{margin:20px 0 0}.ti div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--ln);font-size:16px}.ti span{color:var(--mu)}.ti b{font-weight:700;white-space:nowrap}.ti div:last-child{border-bottom:1px solid var(--ln)}
+section{margin-top:44px;padding:0 24px}
+.hdl{display:flex;gap:14px;align-items:center}
+.lgo{width:68px;height:68px;border-radius:16px;background:var(--pn);display:flex;align-items:center;justify-content:center;flex:none}
+.lgo img{width:46px}
+h2{margin:2px 0 0;font-size:30px;font-weight:900;line-height:1.25}
+.lead{margin:12px 0 0;font-size:19px;font-weight:700;line-height:1.5}
+.sub{margin:6px 0 0;font-size:15px;color:var(--so)}
+.sec{margin:26px 0 8px;font-size:12px;letter-spacing:.16em;color:var(--mu);font-weight:700}
+.bigs{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bigs div{background:var(--pn);border-radius:14px;padding:14px 16px}
+.bigs b{display:block;font-size:44px;font-weight:900;color:var(--gd);line-height:1}.bigs b i{font-style:normal;font-size:18px;margin-left:4px}
+.bigs span{font-size:14px;color:var(--so)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--pn);border-radius:99px;padding:6px 14px;font-size:15px}
+.lg{background:#fff;border-radius:14px;padding:8px}
+.vd{display:grid;gap:10px}
+.vd a{display:block;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.vd a img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vd a i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--gd);color:var(--bk);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.vd a b{display:block;background:var(--pn);padding:10px 14px;font-size:15px;font-weight:700}
+.sv{display:grid;gap:8px}
+.sv div{background:var(--pn);border-radius:14px;padding:14px 16px 14px 62px;position:relative}
+.sv svg{position:absolute;left:16px;top:16px;width:32px;height:32px;stroke:var(--gd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sv b{display:block;font-size:19px;font-weight:900;color:var(--gd)}.sv span{display:block;font-size:15px;color:var(--so);margin-top:2px}
+.cs{border-top:1px solid var(--ln);padding:14px 0}
+.cs:last-child{border-bottom:1px solid var(--ln)}
+.cs small{font-size:13px;color:var(--mu);font-weight:700}
+.cs strong{display:block;font-size:19px;font-weight:900;line-height:1.4;margin-top:2px}.cs strong em{font-style:normal;color:var(--gd)}
+.cs p{margin:4px 0 0;font-size:15px;color:var(--so)}
+.case{background:var(--pn);border-radius:18px;padding:18px 18px 16px;margin-bottom:10px}
+.case small{font-size:12px;letter-spacing:.14em;color:var(--mu);font-weight:700}
+.case h3{margin:2px 0 0;font-size:24px;font-weight:900}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.res div{background:var(--bk);border-radius:12px;padding:12px 12px}
+.res b{display:block;font-size:30px;font-weight:900;color:var(--gd);line-height:1.1}.res b i{font-style:normal;font-size:15px;margin-left:3px}
+.res span{display:block;font-size:13px;color:var(--so);margin-top:4px;line-height:1.45}
+.did{margin-top:14px}.did em{font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--mu);font-weight:700}
+.did ol{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--so)}.did li{padding:2px 0}.did li::marker{color:var(--gd);font-weight:700}
+.ct{display:grid;gap:8px}
+.ct a,.ct div{background:var(--pn);border-radius:14px;padding:12px 16px;display:block}
+.ct small{display:block;font-size:12px;letter-spacing:.12em;color:var(--mu);font-weight:700}.ct b{font-size:17px;font-weight:700;word-break:break-all}
+footer{margin:40px 24px 0;font-size:12px;color:var(--mu)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(18,22,29,.96);border-top:1px solid var(--ln);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.bar a{padding:14px 0;text-align:center;border-radius:12px;font-size:17px;font-weight:700}
+.bar .p{background:var(--gd);color:var(--bk)}.bar .o{border:2px solid var(--gd);color:var(--gd);padding:12px 0}
+a:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.more{display:block;margin-top:14px;border:1.5px solid var(--gd);color:var(--gd);border-radius:12px;padding:12px;text-align:center;font-weight:700;text-decoration:none}.story{background:var(--pn);border-radius:18px;overflow:hidden;margin:0 -8px 18px}
+.story figure{margin:0;position:relative}.story figure img{display:block;width:100%}
+.story figcaption{position:absolute;left:10px;bottom:10px;background:rgba(18,22,29,.78);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px}
+.story figure.half{margin:4px 18px 0;border-radius:14px;overflow:hidden}
+.story .in{padding:18px 18px 14px}
+.story small{font-size:12px;letter-spacing:.14em;color:var(--gd);font-weight:700}
+.story h3{margin:2px 0 0;font-size:26px;font-weight:900}
+.story p{margin:12px 0 0;font-size:16px;line-height:1.75;color:var(--so)}.story p b{color:#fff}
+.story p.q{font-size:17px;color:#fff}.story p.q b{color:var(--gd)}
+.big{display:flex;gap:14px;align-items:center;background:var(--bk);border-radius:14px;padding:14px 16px;margin-top:14px}
+.big b{font-size:52px;font-weight:900;color:var(--gd);line-height:1;white-space:nowrap}.big b i{font-style:normal;font-size:18px;margin-left:3px}
+.big span{font-size:14px;line-height:1.65;color:var(--so)}
+.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-top:1px solid var(--ln);font-size:15px;color:var(--so);line-height:1.5}
+.steps li:before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gd);color:var(--gd);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps li b{display:block;color:#fff;font-size:16px}
+.now{display:block;font-style:normal;margin-top:18px;font-size:12px;letter-spacing:.16em;color:var(--mu);font-weight:700}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.four div{background:var(--bk);border-radius:12px;padding:12px}.four b{display:block;color:var(--gd);font-size:17px}.four span{font-size:13px;color:var(--so);line-height:1.5;display:block;margin-top:2px}
+.story .end{margin:0;padding:16px 18px 20px;font-size:18px;font-weight:900;color:#fff;line-height:1.5;border-top:1px solid var(--ln);margin-top:16px}
+.banner{margin:14px -8px 0;border-radius:16px;overflow:hidden;position:relative}.banner img{display:block;width:100%}
+.banner p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(18,22,29,.92));font-size:17px;font-weight:700;line-height:1.55;color:#fff}
+.pain{background:var(--bk);border-left:4px solid var(--gd);border-radius:4px 14px 14px 4px;padding:14px 16px;margin-top:14px}
+.pain em,.fears em{display:block;font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--gd);font-weight:700}
+.pain strong{display:block;font-size:22px;font-weight:900;line-height:1.4;margin-top:4px;color:#fff}
+.pain span{display:block;font-size:15px;line-height:1.7;color:var(--so);margin-top:8px}
+.claim{margin:18px 0 0;padding:20px 18px;border:1.5px solid var(--gd);border-radius:16px;font-size:23px;font-weight:900;line-height:1.45;color:var(--gd)}
+.claim span{display:block;font-size:15px;font-weight:400;color:var(--so);line-height:1.7;margin-top:8px}
+.fears div{background:var(--pn);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.fears em{color:var(--mu)}.fears em.a{color:var(--gd);margin-top:10px}
+.fears strong{display:block;font-size:18px;font-weight:900;line-height:1.45;margin-top:2px}
+.fears span{display:block;font-size:15px;line-height:1.65;color:var(--so);margin-top:2px}
+.concl{margin:18px 0 0;padding:18px;background:var(--gd);color:var(--bk)}
+.concl em{display:block;font-style:normal;font-size:12px;letter-spacing:.16em;font-weight:700;opacity:.7}
+.concl strong{display:block;font-size:22px;font-weight:900;line-height:1.45;margin-top:4px}
+.concl span{display:block;font-size:15px;line-height:1.7;margin-top:8px}
+.did2{margin:8px 0 0;padding:0;list-style:none}.did2 li{position:relative;padding:7px 0 7px 26px;font-size:16px;color:#fff;line-height:1.5}
+.did2 li:before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:900}
+.toyou{margin:4px 18px 18px;padding:16px;border:1.5px solid var(--gd);border-radius:14px}
+.toyou em{display:block;font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--mu);font-weight:700}
+.toyou strong{display:block;font-size:21px;font-weight:900;color:var(--gd);line-height:1.4;margin-top:4px}
+.toyou span{display:block;font-size:14px;color:var(--so);margin-top:2px}
+.toyou ul{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.75;color:#fff}
+.toyou a{display:block;margin-top:14px;background:var(--gd);color:var(--bk);border-radius:10px;padding:12px;text-align:center;font-weight:700;text-decoration:none;font-size:15px}
+.story p.quote{font-size:20px;font-weight:900;color:var(--gd);line-height:1.55;border-left:3px solid var(--gd);padding-left:14px}.flow{margin-top:10px;position:relative}
+.flow>div{position:relative;background:var(--bk);border-radius:14px;padding:12px 14px 12px 54px;margin-bottom:26px}
+.flow>div:last-child{margin-bottom:0}
+.flow>div:not(:last-child):after{content:"";position:absolute;left:50%;bottom:-22px;margin-left:-7px;border:7px solid transparent;border-top:10px solid var(--gd);border-bottom:0;height:0}
+.flow>div:not(:last-child):before{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-1px;width:2px;height:12px;background:var(--gd)}
+.flow i,.route i{font-style:normal;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900}
+.flow i{position:absolute;left:14px;top:14px;width:28px;height:28px;background:var(--gd);color:var(--bk);font-size:15px}
+.flow b{display:block;font-size:13px;letter-spacing:.1em;color:var(--gd)}
+.flow span{display:block;font-size:15px;line-height:1.65;color:var(--so);margin-top:2px}
+.flow .q2 span{font-size:18px;font-weight:900;color:#fff;line-height:1.5}
+.tree{margin-top:10px}
+.tree .root{border:1.5px solid var(--gd);border-radius:12px;padding:11px;text-align:center;font-weight:900;font-size:17px;color:var(--gd)}
+.tree .root.gold{background:var(--gd);color:var(--bk)}
+.tree .br{height:26px;position:relative}
+.tree .br:before{content:"";position:absolute;left:50%;top:0;width:2px;height:13px;margin-left:-1px;background:var(--gd)}
+.tree .br span{position:absolute;left:25%;right:25%;top:13px;height:13px;border:2px solid var(--gd);border-bottom:0;border-radius:8px 8px 0 0}
+.tree .br.up:before{top:13px}.tree .br.up span{top:0;border:2px solid var(--gd);border-top:0;border-radius:0 0 8px 8px}
+.tree .kids{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tree .kids>div{background:var(--bk);border-radius:14px;padding:14px 12px;text-align:center}
+.tree .kids img{height:40px;display:block;margin:0 auto 6px}
+.tree .kids b{display:block;font-size:20px;font-weight:900}
+.tree .kids em{display:block;font-style:normal;font-size:13px;color:var(--gd);font-weight:700;margin-top:2px}
+.tree .kids ul{list-style:none;margin:10px 0 0;padding:0}
+.tree .kids li{font-size:14px;color:var(--so);padding:6px 0;border-top:1px solid var(--ln)}
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin-top:10px}
+.route div{position:relative;background:var(--bk);border-radius:12px;padding:12px 4px;text-align:center;font-size:14px;font-weight:700}
+.route i{width:22px;height:22px;margin:0 auto 6px;border:1.5px solid var(--gd);color:var(--gd);font-size:12px}
+.route div:not(:nth-child(3n)):after{content:"›";position:absolute;right:-12px;top:50%;margin-top:-13px;color:var(--gd);font-size:20px;font-weight:900}
+.bar{display:block!important}.bar a{display:block}.ct b{word-break:normal;overflow-wrap:anywhere}.vd a b{line-height:1.4}</style></head><body>
+<header>
+ <div class="hero"><img src="aaron.jpg" alt="Aaron Yu"><div class="ov"><div class="k">TAIWAN · PHILIPPINES</div><h1>Aaron Yu</h1><span>余為</span></div></div>
+ <div class="pad">
+  <p class="one">Freight, customs and market entry.<br><em>One person to call.</em></p>
+  <div class="nums"><div><b>43</b><span>years in freight</span></div><div><b>9</b><span>offices</span></div><div><b>4</b><span>regions: US, China, Taiwan, SE Asia</span></div></div>
+  <div class="ti"><div><span>Jumping Freight</span><b>VP of Logistics Operations</b></div><div><span>BNI, Taiwan chapter</span><b>Founding President</b></div><div><span>Taiwanese Chamber of the South Phils.</span><b>Vice President</b></div><div><span>NexTech Academy</span><b>CEO, Northern Region</b></div></div>
+ </div>
+</header>
+
+<section id="jumping">
+ <div class="hdl"><div class="lgo"><img src="jumping_logo.png" alt="Jumping Freight logo"></div><div><div class="k">FREIGHT &amp; CUSTOMS</div><h2>Jumping Freight</h2></div></div>
+ <div class="banner"><img src="c_port.jpg" alt="Container terminal"><p>43 years in logistics.<br>Moving goods in and out of Taiwan is what we do.</p></div>
+ <div class="bigs"><div><b>43</b><span>years in international freight</span></div><div><b>9</b><span>offices across the US, China, Taiwan and SE Asia</span></div></div>
+ <div class="bigs"><div><b>10,000<i>+</i></b><span>clients served</span></div><div><b>46</b><span>partner ports</span></div></div>
+ <article class="story" style="margin-top:18px">
+  <div class="in"><small>OUR STORY</small><h3>Delivering the goods was only half the job</h3>
+  <div class="flow" style="margin-top:16px">
+   <div><i>1</i><b>WHAT WE SAW</b><span>Good products were reaching the port, then getting stuck. Shipping was not the problem. Selling in a new market was.</span></div>
+   <div class="q2"><i>2</i><b>WHAT CLIENTS ASKED</b><span>“Do you know anyone who can help with local rules and sales channels?”</span></div>
+   <div><i>3</i><b>WHAT WE DECIDED</b><span>After 43 years in logistics, our family business took on the next step too: helping companies get their business running after the goods arrive.</span></div>
+  </div></div>
+  <figure><img src="c_teach.jpg" alt="Aaron teaching a business audience"><figcaption>Aaron teaching cross-border trade and logistics</figcaption></figure>
+  <div class="in"><em class="now">What we do today</em>
+  <div class="tree">
+   <div class="root">Two teams, one contact</div>
+   <div class="br"><span></span></div>
+   <div class="kids">
+    <div><img src="jumping_logo.png" alt=""><b>Jumping</b><em>Moves your goods</em><ul><li>Sea and air freight</li><li>Customs clearance</li><li>Warehousing and delivery</li><li>Amazon FBA shipping</li></ul></div>
+    <div><img src="lufe_logo.png" alt=""><b>LUFÉ</b><em>Builds your business</em><ul><li>Market research</li><li>Marketplace trial</li><li>Company setup</li><li>FDA registration</li></ul></div>
+   </div>
+   <div class="br up"><span></span></div>
+   <div class="root gold">A new market, and new sales</div>
+  </div>
+  <em class="now">From a Taiwan factory to a customer in the Philippines</em>
+  <div class="route"><div><i>1</i>Factory pickup</div><div><i>2</i>Export customs</div><div><i>3</i>Sea or air</div><div><i>4</i>Import customs</div><div><i>5</i>Local warehouse</div><div><i>6</i>Delivery</div></div>
+  <p style="font-size:14px">We handle returns too: collect, inspect and grade. Sellable goods go back on sale. The rest is destroyed or shipped back to Taiwan.</p></div>
+ </article>
+ <div class="sec">Four things people worry about</div>
+ <div class="fears">
+  <div><em>YOUR WORRY</em><strong>What will this shipment really cost me, landed?</strong><em class="a">WHAT WE DO</em><span>Start with our free AI tool to estimate duties and taxes. For a formal quote with freight, we itemize every cost.</span></div>
+  <div><em>YOUR WORRY</em><strong>Will it be held at customs, or taxed again later?</strong><em class="a">WHAT WE DO</em><span>We check product names, tariff codes and documents before clearance, so likely problems are caught early.</span></div>
+  <div><em>YOUR WORRY</em><strong>If something goes wrong, can I reach a real person?</strong><em class="a">WHAT WE DO</em><span>Yes. You talk directly to the person handling your shipment, and they can tell you where it is.</span></div>
+  <div><em>YOUR WORRY</em><strong>This is my first time importing. Where do I start?</strong><em class="a">WHAT WE DO</em><span>We walk you through each step: declaration, clearance, tax payment and delivery.</span></div>
+ </div>
+ <div class="sec">Services</div>
+ <div class="sv">
+  <div><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3h3v15H5V6h3l1-3zM8.5 13l2.5 2.5 4.5-5"/></svg><b>Customs clearance</b><span>Import and export. We check product names, tariff codes and documents before filing.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3M5 17V9h14v8M8 9V5h8v4M12 5V2"/></svg><b>Sea and air freight</b><span>Shared or full containers, from booking and clearance to final delivery.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 6h16l-1.5 9h-13L4 6zM4 6L3.5 3H1.5M8 20v0M17 20v0"/></svg><b>Amazon FBA shipping</b><span>We move sellers’ goods from the factory into overseas warehouses.</span></div>
+  <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>Market entry check</b><span>Duties, import rules and certifications, checked before you ship.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12v0M12 12v0M15 12v0M9 16v0M12 16v0M15 16v0"/></svg><b>AI duty calculator (free)</b><span>Enter a tariff code and cargo value to estimate the taxes yourself.</span></div>
+ </div>
+ <div class="sec">What makes us different</div>
+ <ol class="did" style="margin:0">
+  <li>A customs brokerage family, hands-on at the front line</li>
+  <li>Our own presence in Taiwan, China and the US</li>
+  <li>We move your goods, and tell you whether a market is worth entering</li>
+ </ol>
+ <div class="sec">Brands we have served</div>
+ <div class="lg"><img src="logos_w.png" alt="MSI, GNC, A.S.O, Kid Castle, apixia, BEMER, Weimob"></div>
+ <div class="sec">In the news</div>
+ <p class="sub" style="margin:0 0 10px">When tariffs or supply chains shift, Taiwan’s TV news comes to us for comment. Interviews are in Mandarin.</p>
+ <div class="vd">
+  <a href="https://www.youtube.com/watch?v=ARpzyhaQGsQ&t=25s" target="_blank" rel="noopener"><img src="v_ttv.jpg" alt="TTV News interview"><i>▶</i><b>Watch the TTV News interview</b></a>
+  <a href="https://www.youtube.com/watch?v=7O0hJ93jgPM&t=20s" target="_blank" rel="noopener"><img src="v_tvbs.jpg" alt="TVBS News interview"><i>▶</i><b>Watch the TVBS News interview</b></a>
+ </div>
+</section>
+
+<section id="lufe">
+ <div class="hdl"><div class="lgo"><img src="lufe_logo.png" alt="LUFÉ logo"></div><div><div class="k">MARKET ENTRY</div><h2>LUFÉ</h2></div></div>
+ <p class="lead">I have seen too many clients whose goods arrived, but whose business stopped there.</p>
+ <p class="sub" style="font-size:16px;line-height:1.7">Most companies spend first and see what happens. LUFÉ exists to work with you after the goods arrive.</p>
+ <div class="claim">Enter the Philippines with data, not guesswork.<span>The three stories below are ones my partners and I have lived through there.</span></div>
+ <div class="sec">Four services</div>
+ <div class="sv">
+  <div><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 11l2 2 3.5-4"/></svg><b>Market research</b><span>Use data to see whether the market is worth it before you go.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg><b>Marketplace trial</b><span>List a small batch on local marketplaces and see if it sells.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/></svg><b>Company setup</b><span>Local incorporation and registration, start to finish.</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>FDA registration</b><span>We help you apply for the permits needed to sell legally in the Philippines.</span></div>
+ </div>
+ <div class="sec" id="cases" style="scroll-margin-top:12px">Three stories from the Philippines</div>
+ <article class="story">
+  <figure><img src="c_milk_store.jpg" alt="A Milkshop store in the Philippines"><figcaption>A Milkshop store in the Philippines</figcaption></figure>
+  <div class="in"><small>STORY 1 | TAIWANESE BUBBLE TEA</small><h3>Milkshop</h3>
+  <div class="pain"><em>THE PROBLEM</em><strong>It sells well in Taiwan. Will it sell in the Philippines?</strong><span>Many brands start by finding a shop, signing a lease and renovating. Only after the money is spent do they learn that local people wanted a different taste.</span></div><p class="q">So our first question was not about location. It was: <b>what are people here drinking now?</b></p>
+  <div class="big"><b>81<i>cups</i></b><span>Before opening, we bought the bubble teas already on the market and blind-tasted them cup by cup: sweetness, tea, milk, price and size.</span></div>
+  <p>That showed us where the market was crowded and where it was empty. Most drinks used creamer and competed on sweetness. We took the open spot: <b>fresh milk, and lighter</b>.</p>
+  <ol class="steps"><li><b>First store</b>Test the market: will people buy?</li><li><b>Second store</b>Test the model: does it work somewhere else?</li><li><b>Franchising</b>Open to others only once the formula worked</li></ol></div>
+  <figure><img src="c_milk_expo.jpg" alt="Milkshop booth at a franchise expo in the Philippines"><figcaption>Milkshop at a franchise expo in the Philippines</figcaption></figure>
+  <div class="in"><em class="now">Today</em><div class="res"><div><b>17<i>stores</i></b><span>2 company-owned, 15 franchised</span></div><div><b>5<i>stars</i></b><span>Grab 5-star rating, 2026</span></div></div></div>
+  <figure class="half"><img src="c_milk_grab.jpg" alt="Grab 5-star award, 2026"><figcaption>Grab 5-star award, 2026</figcaption></figure>
+  <div class="concl"><em>THE TAKEAWAY</em><strong>From 81 cups to 17 stores, no step was a guess.</strong><span>Find out first. Then spend. Then scale.</span></div>
+  <div class="toyou"><em>FOR YOUR PRODUCT, THIS MEANS</em><strong>Market research</strong><span>Check the data, ask real people, then do the math</span><ul><li>How big your category is, and whether it is growing</li><li>What competitors charge, how they advertise and what buyers say</li><li>A first look at the rules: can your product get in?</li><li>A clear answer: is it worth going?</li></ul><a href="https://line.me/ti/p/~starryn1229" target="_blank" rel="noopener">Talk for 30 minutes and get a one-page brief, free</a></div>
+ </article>
+ <article class="story">
+  <figure><img src="c_school.jpg" alt="A Little Champions Academy classroom"><figcaption>A Little Champions Academy classroom</figcaption></figure>
+  <div class="in"><small>STORY 2 | ENGLISH SCHOOL</small><h3>Little Champions Academy</h3>
+  <div class="pain"><em>THE PROBLEM</em><strong>Business is fine. But are you in the biggest part of the market?</strong><span>It began online, with teachers in the Philippines teaching English to students in Taiwan. When a business works, it is easy to keep going and never check the numbers again.</span></div><p class="q">Along the way we learned that <b>online was only a small corner of the market.</b></p>
+  <div class="big"><b>10<i>x</i></b><span>We ran the numbers first. The in-person market was about ten times larger than online, with fewer competitors. Only then did we decide to open.</span></div>
+  <ol class="steps"><li><b>Set up the company</b>Register locally and get licensed to operate</li><li><b>Find the space</b>Easy to reach, affordable, and right for classrooms</li><li><b>Hire the team</b>Teachers and staff, interviewed one by one</li></ol>
+  <em class="now">Today</em><div class="res"><div><b>200</b><span>teachers</span></div><div><b>50,000<i>+</i></b><span>online students</span></div></div>
+  <p>It also gave us a network of disciplined, English-speaking local people. When we build local teams for other companies, this is where we start.</p></div>
+  <div class="concl"><em>THE TAKEAWAY</em><strong>We opened because the numbers worked, not because we wanted to.</strong><span>Many companies decide to go, then look for reasons. We size the market and the costs first, and invest only if the numbers hold up.</span></div>
+  <div class="toyou"><em>FOR YOUR BUSINESS, THIS MEANS</em><strong>Entry assessment, company setup and local hiring</strong><span>Start here if you have already decided to go</span><ul><li>A go or no-go answer, with a route in</li><li>One sheet with your full operating costs</li><li>A registered company, ready to operate</li><li>Local staff who have passed probation</li></ul><a href="https://line.me/ti/p/~starryn1229" target="_blank" rel="noopener">Ask me on LINE what setting up would cost</a></div>
+ </article>
+ <article class="story">
+  <figure><img src="c_field.jpg" alt="Our team meeting in the Philippines"><figcaption>Our team on the ground in the Philippines</figcaption></figure>
+  <div class="in"><small>STORY 3 | DISTRIBUTION</small><h3>A Taiwanese distributor</h3>
+  <div class="pain"><em>THE PROBLEM</em><strong>They had bought a company, but could not sell a single product.</strong><span>This distributor believed in e-commerce in the Philippines and planned to bring in more than 2,000 products, so it bought a local company. The hardest decision was made, yet business could not start.</span></div>
+  <p>The owners were in Taiwan and the company was in the Philippines. No product was cleared for sale, there was no warehouse, and there was no team. We worked through it with them, one item at a time.</p>
+  <div class="four"><div><b>Company</b><span>Share transfer and registration changes completed</span></div><div><b>People</b><span>One warehouse and one operations hire, both local</span></div><div><b>Warehouse</b><span>We found the site</span></div><div><b>Permits</b><span>Products submitted and approved</span></div></div>
+  </div>
+  <figure><img src="c_yipin.jpg" alt="Online interview with a local hire in the Philippines"><figcaption>Interviewing a local hire online</figcaption></figure>
+  <div class="in" style="padding-top:4px"><em class="now">Today</em><div class="res"><div><b>100</b><span>products in the first legal import batch, with a target of 300</span></div><div><b>1</b><span>Taiwan government grant approved for overseas exhibitions</span></div></div></div>
+  <div class="concl"><em>THE TAKEAWAY</em><strong>They made the decisions. We did the legwork.</strong><span>You should not have to fly in for every step. You make the key decisions, and someone on the ground gets them done.</span></div>
+  <div class="toyou"><em>FOR YOUR PRODUCT, THIS MEANS</em><strong>Company setup, FDA registration, local hiring, warehousing and logistics</strong><span>Hand us the whole process, or just one part</span><ul><li>A registered company</li><li>Products you can legally import and sell</li><li>People on the ground working for you</li><li>Delivery arranged from factory to local customer</li></ul><a href="https://line.me/ti/p/~starryn1229" target="_blank" rel="noopener">Tell me on LINE where you are stuck</a></div>
+ </article>
+</section>
+
+<section id="contact">
+ <div class="k">CONTACT</div>
+ <h2>Shipping or setting up?<br>Ask me first.</h2>
+ <div class="sec">Get in touch</div>
+ <div class="ct">
+  <a href="https://line.me/ti/p/~starryn1229" target="_blank" rel="noopener"><small>LINE</small><b>starryn1229</b></a>
+  <a href="tel:+886970716519"><small>MOBILE</small><b>+886 970 716 519</b></a>
+  <a href="tel:+886227531366"><small>OFFICE</small><b>+886 2 2753 1366 ext. 114</b></a>
+  <a href="mailto:aaronyu@jumping.com.tw"><small>EMAIL</small><b>aaronyu@jumping.com.tw</b></a>
+  <a href="https://jumping.group/en/" target="_blank" rel="noopener"><small>JUMPING FREIGHT</small><b>jumping.group/en</b></a>
+  <a href="https://lufe.world/en" target="_blank" rel="noopener"><small>LUFÉ</small><b>lufe.world/en</b></a>
+  <div><small>ADDRESS</small><b>7F-2, No. 168, Yongji Rd., Xinyi Dist., Taipei 110, Taiwan</b></div>
+ </div>
+</section>
+<footer>Aaron Yu | Jumping Freight · LUFÉ</footer>
+<nav class="bar" aria-label="Quick contact"><a class="p" href="https://line.me/ti/p/~starryn1229" target="_blank" rel="noopener">Chat with me on LINE</a></nav>
+</body></html>
